@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4f1" />
+  <title>A Little Sorry for Chikuuuu </title>
+  <style>
+    :root {
+      --ink: #493c57;
+      --muted: #817487;
+      --pink: #f28eaa;
+      --pink-dark: #df6f94;
+      --lavender: #b6a5eb;
+      --cream: #fffaf5;
+      --card: rgba(255, 255, 255, 0.78);
+      --shadow: 0 24px 70px rgba(119, 81, 117, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(255, 205, 218, .75), transparent 27%),
+        radial-gradient(circle at 88% 18%, rgba(216, 207, 255, .8), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(255, 225, 204, .78), transparent 38%),
+        linear-gradient(140deg, #fff8f0 0%, #fff0f5 48%, #f4f0ff 100%);
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+    }
+
+    button { font: inherit; }
+
+    .sky-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: .58;
+      animation: drift 13s ease-in-out infinite alternate;
+    }
+    .orb.one { width: 190px; height: 190px; top: 16%; left: -75px; background: #ffd8df; }
+    .orb.two { width: 240px; height: 240px; right: -105px; bottom: 5%; background: #e2d8ff; animation-delay: -4s; }
+    .orb.three { width: 90px; height: 90px; top: 60%; left: 14%; background: #ffe7bf; animation-delay: -7s; }
+
+    @keyframes drift {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(20px, -24px, 0) scale(1.09); }
+    }
+
+    .topbar {
+      width: min(1100px, calc(100% - 36px));
+      margin: 22px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #816c8b;
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #d86f92;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 5px 18px rgba(180, 116, 150, .13);
+      font-size: 1.1rem;
+    }
+
+    .music-button {
+      border: 1px solid rgba(204, 164, 194, .4);
+      background: rgba(255,255,255,.64);
+      color: #806987;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: .83rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 7px 20px rgba(110, 80, 120, .07);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .music-button:hover { transform: translateY(-2px); background: #fff; }
+
+    main {
+      flex: 1;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px 38px;
+    }
+
+    .stage {
+      width: min(720px, 100%);
+      position: relative;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+    .progress-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(191, 154, 187, .35);
+      transition: width .35s ease, background .35s ease;
+    }
+    .progress-dot.active { width: 25px; background: #e78cab; }
+
+    .screen {
+      display: none;
+      animation: arrive .65s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .screen.active { display: block; }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(16px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-card {
+      position: relative;
+      padding: clamp(28px, 6vw, 54px) clamp(22px, 6vw, 58px);
+      overflow: hidden;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 34px;
+      background: var(--card);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .letter-card::before,
+    .letter-card::after {
+      content: "";
+      position: absolute;
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: .5;
+      filter: blur(1px);
+    }
+    .letter-card::before { background: #ffe1e9; top: -88px; left: -55px; }
+    .letter-card::after { background: #e8e0ff; right: -70px; bottom: -90px; }
+
+    .card-content { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #a27699;
+      background: rgba(255, 239, 246, .85);
+      border: 1px solid rgba(239, 194, 213, .55);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: .73rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+    h1 {
+      margin: 18px 0 14px;
+      color: #5b4767;
+      font-size: clamp(2.3rem, 7vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    h1 .name { color: #e47fa0; }
+    h2 {
+      margin: 18px 0 14px;
+      color: #5b4767;
+      font-size: clamp(1.85rem, 5vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+    .lead {
+      max-width: 520px;
+      margin: 0 auto;
+      color: #7f7086;
+      font-size: clamp(1rem, 2.4vw, 1.12rem);
+      line-height: 1.85;
+    }
+    .lead strong { color: #b56f91; }
+
+    .sticker-area {
+      width: 164px;
+      height: 154px;
+      margin: 2px auto 14px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .sticker-area .fallback {
+      position: absolute;
+      font-size: 6rem;
+      filter: drop-shadow(0 10px 12px rgba(132, 88, 116, .14));
+      animation: bob 2.8s ease-in-out infinite;
+    }
+    .sticker-area img {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 12px rgba(132, 88, 116, .1));
+      animation: bob 2.8s ease-in-out infinite;
+    }
+    .sticker-area img:not([src]), .sticker-area img[hidden] { display: none; }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    .doodle-row {
+      display: flex;
+      justify-content: center;
+      gap: 13px;
+      margin: 24px 0 5px;
+      font-size: 1.4rem;
+    }
+    .doodle-row span { display: inline-block; animation: wiggle 3s ease-in-out infinite; }
+    .doodle-row span:nth-child(2) { animation-delay: -.7s; }
+    .doodle-row span:nth-child(3) { animation-delay: -1.4s; }
+    .doodle-row span:nth-child(4) { animation-delay: -2.1s; }
+    @keyframes wiggle { 0%, 100% { transform: rotate(-8deg) translateY(0); } 50% { transform: rotate(8deg) translateY(-5px); } }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 21px;
+      min-height: 50px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); filter: saturate(1.06); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, #f39ab4, #dd7ca6);
+      box-shadow: 0 11px 24px rgba(219, 117, 157, .28);
+    }
+    .btn-soft {
+      color: #987492;
+      background: #fff;
+      border: 1px solid #f1dce8;
+      box-shadow: 0 8px 20px rgba(120, 81, 124, .08);
+    }
+    .tiny-note {
+      margin: 18px 0 0;
+      color: #a395a5;
+      font-size: .79rem;
+    }
+
+    .quote-box {
+      max-width: 540px;
+      margin: 22px auto 0;
+      padding: 18px 20px;
+      border-radius: 20px;
+      color: #836f86;
+      background: rgba(255, 243, 248, .8);
+      border: 1px dashed rgba(222, 161, 190, .7);
+      line-height: 1.8;
+      font-size: .97rem;
+    }
+
+    .promise-list {
+      display: grid;
+      gap: 10px;
+      max-width: 450px;
+      margin: 24px auto 0;
+      text-align: left;
+    }
+    .promise {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.68);
+      color: #796a80;
+      line-height: 1.55;
+      font-size: .92rem;
+    }
+    .promise b { color: #dd83a0; }
+
+    .hug-gif {
+      width: 154px;
+      height: 154px;
+      object-fit: contain;
+      margin: 8px auto 10px;
+      display: block;
+      filter: drop-shadow(0 9px 15px rgba(132, 88, 116, .12));
+    }
+
+    .reply-box {
+      display: none;
+      max-width: 510px;
+      margin: 22px auto 0;
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255,239,246,.95), rgba(246,240,255,.95));
+      border: 1px solid rgba(242, 205, 222, .8);
+      animation: arrive .45s ease both;
+    }
+    .reply-box.show { display: block; }
+    .reply-box h3 { margin: 0 0 8px; color: #a96388; font-size: 1.28rem; }
+    .reply-box p { margin: 0; color: #796a80; line-height: 1.75; }
+
+    .footer-note {
+      text-align: center;
+      margin: 18px 0 0;
+      color: rgba(131, 111, 137, .8);
+      font-size: .76rem;
+      letter-spacing: .02em;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      animation: float-up linear forwards;
+      filter: drop-shadow(0 4px 7px rgba(177, 111, 151, .13));
+    }
+    @keyframes float-up {
+      10% { opacity: .8; }
+      90% { opacity: .7; }
+      100% { transform: translateY(-115vh) rotate(35deg); opacity: 0; }
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 10;
+      left: 50%;
+      bottom: 22px;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      transform: translate(-50%, 18px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: #725d77;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 10px 30px rgba(91, 65, 98, .14);
+      font-size: .85rem;
+      text-align: center;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 520px) {
+      .topbar { width: calc(100% - 28px); margin-top: 14px; }
+      .brand { font-size: .78rem; }
+      .music-button { padding: 9px 12px; font-size: .76rem; }
+      main { padding: 25px 13px 30px; }
+      .letter-card { border-radius: 27px; }
+      .sticker-area { width: 140px; height: 132px; }
+      .sticker-area .fallback { font-size: 5.2rem; }
+      .btn { width: 100%; max-width: 300px; }
+      .button-row { gap: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-glow" aria-hidden="true">
+    <span class="orb one"></span>
+    <span class="orb two"></span>
+    <span class="orb three"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✿</span> a tiny note for chikuuuu</div>
+    <button class="music-button" id="musicButton" type="button" onclick="toggleMusic()" aria-label="Play or pause background music">♫ Play our song</button>
+  </header>
+
+  <audio id="bgMusic" autoplay loop preload="auto">
+    <source src="yeh-din-bhi-kya-din-the.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main>
+    <div class="stage">
+      <div class="progress-wrap" aria-label="Page progress">
+        <span class="progress-dot active"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+      </div>
+
+      <!-- SCREEN 1: THE HELLO -->
+      <section class="screen active" id="screen1">
+        <div class="letter-card">
+          <div class="card-content">
+            <div class="eyebrow">🌙 a small little something</div>
+            <div class="sticker-area" aria-label="A cute sorry teddy bear">
+              <span class="fallback" aria-hidden="true">🧸</span>
+              <img src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUya2ZtZDFsYWlhaTg5djVjNTd3N2liM2gxcjBpemRja3d4eXRmY2dkdSZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/3XuzKGw9vWn4CIVv6B/source.gif" alt="Cute teddy bear looking shy" onerror="this.hidden=true" />
+            </div>
+            <h1>Heyyy, <span class="name">Chikuuuu!</span> </h1>
+            <p class="lead">
+              Sooo... ek chhoti si baat kehni thi.
+              <br />Please is tiny website ko judge mat karna — isse banane wala insaan already thoda guilty hai. 😭
+            </p>
+            <div class="doodle-row" aria-hidden="true"><span>🌷</span><span>✨</span><span>💌</span><span>☁️</span></div>
+            <div class="button-row">
+              <button class="btn btn-primary" type="button" onclick="goTo(2)">Okay, bolo 👀 <span>→</span></button>
+            </div>
+            <p class="tiny-note">made with a little nervousness & a lot of sincerity ♡</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: THE APOLOGY -->
+      <section class="screen" id="screen2">
+        <div class="letter-card">
+          <div class="card-content">
+            <div class="eyebrow">🥺 the important part</div>
+            <h2>Chikuu, I'm genuinely sorry.</h2>
+            <p class="lead">
+              Mujhse jo bhi galat hua, ya meri kisi baat se tumhe bura laga,
+              <strong>I'm really sorry yaar.</strong>
+              <br /><br />
+              Shayad uss waqt mujhe apne words aur tumhari feelings ka thoda aur dhyaan rakhna chahiye tha. I never wanted to make you feel bad.
+            </p>
+            <div class="quote-box">
+              I'm not saying sorry just to make things normal again.
+              I'm saying it because I mean it — and because your feelings matter.
+            </div>
+            <div class="button-row">
+              <button class="btn btn-soft" type="button" onclick="goTo(1)">← Wait, go back</button>
+              <button class="btn btn-primary" type="button" onclick="goTo(3)">One more thing... 💌</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: A LITTLE PROMISE -->
+      <section class="screen" id="screen3">
+        <div class="letter-card">
+          <div class="card-content">
+            <div class="eyebrow">🤝 pinky promise</div>
+            <h2>I'll try to do better.</h2>
+            <p class="lead">Because a genuine sorry should come with a little effort too, right?</p>
+            <div class="promise-list">
+              <div class="promise"><span>🌼</span><span>I'll be more thoughtful with my words.</span></div>
+              <div class="promise"><span>🫶</span><span>I'll listen instead of immediately trying to explain myself.</span></div>
+              <div class="promise"><span>✨</span><span>And I'll make sure I don't treat your feelings casually.</span></div>
+            </div>
+            <p class="tiny-note">No dramatic promises. Just a real effort, one day at a time. 💗</p>
+            <div class="button-row">
+              <button class="btn btn-soft" type="button" onclick="goTo(2)">← Back</button>
+              <button class="btn btn-primary" type="button" onclick="goTo(4)">Last question 🥹</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: HER CHOICE -->
+      <section class="screen" id="screen4">
+        <div class="letter-card">
+          <div class="card-content">
+            <div class="eyebrow"> whenever you're ready</div>
+            <img class="hug-gif" src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUycXhud3N1MDRvcGY1anBqcmhrZXltcjZkeXh4cTcxdzZobjdud3VnMiZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/L4c8BNDK4STL7B5LdV/source.gif" alt="Two friends sharing a warm hug" onerror="this.style.display='none'" />
+            <h2>Can we be okay again, Chikuuuu? 🥺</h2>
+            <p class="lead">
+              I miss our normal, silly conversations.
+              But take your time — you don't have to say it's okay just because I made you a cute website. 😭💕
+            </p>
+            <div class="button-row">
+              <button class="btn btn-primary" type="button" onclick="showReply('forgive')">Okay, maaf kiya 🤗</button>
+              <button class="btn btn-soft" type="button" onclick="showReply('time')">Thoda time do 🥺</button>
+            </div>
+            <div class="reply-box" id="replyBox" aria-live="polite">
+              <h3 id="replyTitle">Yayyy! 💗</h3>
+              <p id="replyText"></p>
+            </div>
+            <div class="button-row" id="restartRow" style="display:none;">
+              <button class="btn btn-soft" type="button" onclick="restartPage()">Read it again ↺</button>
+            </div>
+            <p class="tiny-note">Whatever your answer, you matter. Always wishing you good things. 🌷</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">a little corner of the internet, made just for you 🌙</p>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    let currentScreen = 1;
+    let toastTimer;
+    const music = document.getElementById("bgMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    function goTo(screenNumber) {
+      document.querySelectorAll(".screen").forEach((screen) => {
+        screen.classList.remove("active");
+      });
+
+      document.getElementById("screen" + screenNumber).classList.add("active");
+      currentScreen = screenNumber;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Keep trying if autoplay was blocked; the first interaction handler
+      // below will start the song as soon as the browser permits it.
+      if (music.paused) startMusic(false);
+    }
+
+    function updateProgress() {
+      document.querySelectorAll(".progress-dot").forEach((dot, index) => {
+        dot.classList.toggle("active", index === currentScreen - 1);
+      });
+    }
+
+    async function startMusic(showError) {
+      try {
+        music.volume = 0.35;
+        await music.play();
+        musicButton.textContent = "♫ Music on";
+        return true;
+      } catch (error) {
+        musicButton.textContent = "♫ Tap for music";
+        if (showError) {
+          showToast("Keep yeh-din-bhi-kya-din-the.mp3 beside this HTML file, then tap to play. 🎵");
+        }
+        return false;
+      }
+    }
+
+    // Try audible autoplay immediately when the page opens.
+    // If the browser blocks it, the first tap/click or key press anywhere
+    // (except the music toggle itself) retries playback during user interaction.
+    window.addEventListener("DOMContentLoaded", () => {
+      startMusic(false);
+    }, { once: true });
+
+    async function startMusicOnFirstInteraction(event) {
+      if (event.target && event.target.closest && event.target.closest("#musicButton")) {
+        return;
+      }
+
+      const started = await startMusic(false);
+      if (started) {
+        document.removeEventListener("pointerdown", startMusicOnFirstInteraction, true);
+        document.removeEventListener("keydown", startMusicOnFirstInteraction, true);
+      }
+    }
+
+    document.addEventListener("pointerdown", startMusicOnFirstInteraction, true);
+    document.addEventListener("keydown", startMusicOnFirstInteraction, true);
+
+    function toggleMusic() {
+      if (music.paused) {
+        startMusic(true);
+      } else {
+        music.pause();
+        musicButton.textContent = "♫ Play our song";
+      }
+    }
+
+    function showReply(answer) {
+      const box = document.getElementById("replyBox");
+      const title = document.getElementById("replyTitle");
+      const text = document.getElementById("replyText");
+      const restart = document.getElementById("restartRow");
+
+      if (answer === "forgive") {
+        title.textContent = "YAYYY, Chikuuuu! 🥹";
+        text.textContent = "Thank you for hearing me out. I won't take that kindness for granted. Ab thodi si smile toh banti hai — sending you the biggest virtual hug! 🧸🤗";
+        makeHearts(18);
+      } else {
+        title.textContent = "That's completely okay. 🌷";
+        text.textContent = "Take all the time you need, Chikuuuu. I won't rush you or expect an instant reply. Bas itna yaad rakhna: I'm genuinely sorry, and whenever you're ready, I'll be here to talk.";
+      }
+
+      box.classList.add("show");
+      restart.style.display = "flex";
+    }
+
+    function restartPage() {
+      document.getElementById("replyBox").classList.remove("show");
+      document.getElementById("restartRow").style.display = "none";
+      goTo(1);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+    }
+
+    function makeHearts(amount) {
+      const symbols = ["💗", "💕", "✨", "🌸", "🫶", "🌷"];
+      for (let i = 0; i < amount; i++) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (16 + Math.random() * 18) + "px";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7500);
+      }
+    }
+
+    // A few gentle floating doodles keep the page lively without getting in the way.
+    setInterval(() => {
+      if (document.hidden) return;
+      const symbols = ["✦", "♡", "✿", "⋆"];
+      const item = document.createElement("span");
+      item.className = "floating-heart";
+      item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.fontSize = (12 + Math.random() * 13) + "px";
+      item.style.animationDuration = (8 + Math.random() * 5) + "s";
+      item.style.color = Math.random() > .5 ? "#e79ab7" : "#aa9bdd";
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), 14000);
+    }, 1500);
+  </script>
+</body>
+</html>
